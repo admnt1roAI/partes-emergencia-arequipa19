@@ -40,6 +40,10 @@ const seedCatalogs: Record<string, string[]> = {
 };
 const emblemSrc = `${import.meta.env.BASE_URL}emblem-reference.png`;
 
+function WebIdentity() {
+  return <div className="identity"><strong>CUERPO GENERAL DE BOMBEROS VOLUNTARIOS DEL PERÚ</strong><span>VII COMANDANCIA DEPARTAMENTAL</span></div>;
+}
+
 const fieldSets: Record<SectionKey, { title: string; fields: FieldDefinition[] }> = {
   victims: { title: 'Víctimas', fields: [
     { key: 'full_name', label: 'Nombres y apellidos', width: 50 }, { key: 'dni', label: 'DNI', width: 20 },
@@ -314,20 +318,20 @@ export default function App() {
   };
 
   if (!demoMode && loading) return <div className="loading-screen">Verificando autorización…</div>;
-  if (!demoMode && recoveryMode) return <><header className="topbar"><img className="top-crest" src={emblemSrc} alt="" /><div className="identity"><strong>CUERPO GENERAL DE BOMBEROS VOLUNTARIOS DEL PERÚ</strong><span>VII COMANDANCIA DEPARTAMENTAL</span></div><div className="product">Registro web de partes</div></header>
+  if (!demoMode && recoveryMode) return <><header className="topbar"><img className="top-crest" src={emblemSrc} alt="" /><WebIdentity /><div className="product">Registro web de partes</div></header>
     <ResetPassword onComplete={message => { setRecoveryMode(false); setAuthMessage(message); setAccessError(''); }} />
   </>;
-  if (!demoMode && (!session || !profile)) return <><header className="topbar"><img className="top-crest" src={emblemSrc} alt="" /><div className="identity"><strong>CUERPO GENERAL DE BOMBEROS VOLUNTARIOS DEL PERÚ</strong><span>VII COMANDANCIA DEPARTAMENTAL</span></div><div className="product">Registro web de partes</div></header>
+  if (!demoMode && (!session || !profile)) return <><header className="topbar"><img className="top-crest" src={emblemSrc} alt="" /><WebIdentity /><div className="product">Registro web de partes</div></header>
     <SignIn message={authMessage || accessError} setMessage={setAuthMessage} />
   </>;
 
   if (!demoMode && profile?.role === 'general_admin' && showSuperAdmin) return <div className="app-shell">
-    <header className="topbar"><img className="top-crest" src={emblemSrc} alt="Escudo CGBVP" /><div className="identity"><strong>CUERPO GENERAL DE BOMBEROS VOLUNTARIOS DEL PERÚ</strong><span>VII COMANDANCIA DEPARTAMENTAL</span><span>BENEMÉRITA Y CENTENARIA COMPAÑÍA DE BOMBEROS AREQUIPA 19</span></div><div className="product">Consola de superadministración</div><div className="user-box"><span>{profile.full_name}</span><button type="button" onClick={signOut}>Cerrar sesión</button></div></header>
+    <header className="topbar"><img className="top-crest" src={emblemSrc} alt="Escudo CGBVP" /><WebIdentity /><div className="product">Consola de superadministración</div><div className="user-box"><span>{profile.full_name}</span><button type="button" onClick={signOut}>Cerrar sesión</button></div></header>
     <SuperAdminConsole onNewReport={() => setShowSuperAdmin(false)} onSignOut={signOut} />
   </div>;
 
   return <div className="app-shell">
-    <header className="topbar"><img className="top-crest" src={emblemSrc} alt="Escudo CGBVP" /><div className="identity"><strong>CUERPO GENERAL DE BOMBEROS VOLUNTARIOS DEL PERÚ</strong><span>VII COMANDANCIA DEPARTAMENTAL</span><span>BENEMÉRITA Y CENTENARIA COMPAÑÍA DE BOMBEROS AREQUIPA 19</span></div><div className="product">Registro web de partes</div>{demoMode ? <div className="user-box"><span>Vista pública</span></div> : <div className="user-box">{profile?.role === 'general_admin' && <button type="button" onClick={() => setShowSuperAdmin(true)}>Panel administrador</button>}<span>{profile?.full_name}</span><button type="button" onClick={signOut}>Cerrar sesión</button></div>}</header>
+    <header className="topbar"><img className="top-crest" src={emblemSrc} alt="Escudo CGBVP" /><WebIdentity /><div className="product">Registro web de partes</div>{demoMode ? <div className="user-box"><span>Vista pública</span></div> : <div className="user-box">{profile?.role === 'general_admin' && <button type="button" onClick={() => setShowSuperAdmin(true)}>Panel administrador</button>}<span>{profile?.full_name}</span><button type="button" onClick={signOut}>Cerrar sesión</button></div>}</header>
     <main className="main-content">
       {demoMode && <div className="demo-banner"><strong>Vista previa pública</strong><span>Puedes explorar y completar el formulario. Los datos de demostración no se guardan ni se envían.</span></div>}
       <div className="form-heading"><div className="heading-icon">▤</div><div><h1>Parte de emergencia</h1><p>Registro digital · Los campos con * son obligatorios</p></div></div>
